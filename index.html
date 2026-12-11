@@ -227,19 +227,11 @@
                         <input type="text" id="player-name-input" maxlength="12" placeholder="Piloto..." class="bg-black border border-cyan-500 text-white text-center py-2 px-3 rounded uppercase font-bold focus:outline-none focus:border-white">
                         <button id="confirm-name-btn" class="btn-neon py-2.5 text-xs">CONFIRMAR</button>
                     </div>
-                    <div id="link-box" class="mt-4 hidden flex flex-col gap-2">
-                        <button id="google-new-btn" class="google-btn">
-                            <svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-                            <span>Cuenta con Google</span>
-                        </button>
-                        <div class="text-[10px] text-gray-400 font-bold">¿Ya tienes cuenta?</div>
-                        <button id="google-restore-btn" class="google-btn">
-                            <svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-                            <span>Ya tengo una cuenta: vincular con Google</span>
-                        </button>
-                        <button id="continue-guest-btn" class="btn-outline hidden text-[10px]">Continuar sin vincular</button>
-                        <div id="link-msg" class="text-[10px] font-bold" style="min-height:14px;color:#22d3ee;"></div>
-                    </div>
+<div id="link-box" class="mt-4 hidden flex flex-col gap-2">
+    <button id="auth-open-btn" class="btn-neon py-2.5 text-xs">Crear cuenta / Iniciar sesión</button>
+    <button id="continue-guest-btn" class="btn-outline hidden text-[10px]">Continuar sin cuenta</button>
+    <div id="link-msg" class="text-[10px] font-bold" style="min-height:14px;color:#22d3ee;"></div>
+</div>
                 </div>
             </div>
             <div id="hud" class="p-6 flex justify-between items-start hidden">
@@ -316,6 +308,13 @@
                         <path d="M25 46h14v10H25z"/>
                         <path d="M20 56h24"/>
                     </svg>
+                </button>
+                <button id="mail-btn" class="absolute" style="top:96px;right:84px;width:56px;height:56px;border:2px solid #22d3ee;border-radius:6px;background:rgba(0,0,0,.8);box-shadow:0 0 10px #22d3ee;display:flex;align-items:center;justify-content:center;">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px #22d3ee)">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span id="mail-badge" class="hidden" style="position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;border-radius:11px;background:#ef4444;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px;">0</span>
                 </button>
                 <div class="text-center p-8 w-full max-w-xs">
                     <h1 class="text-5xl font-black neon-text mb-2 tracking-tighter">NEON</h1>
@@ -619,8 +618,7 @@
                         <label class="text-cyan-500 text-[10px] uppercase tracking-widest block mb-2 font-bold">Cuenta</label>
                         <div id="account-status" class="text-xs text-white font-bold">Sin vincular</div>
                         <div id="account-sub" class="text-[10px] text-gray-400 font-bold mb-2" style="word-break:break-all;"></div>
-                        <button id="account-link-btn" class="btn-outline w-full text-xs mb-2">Vincular con Google</button>
-                        <button id="account-restore-btn" class="btn-outline w-full text-xs mb-2">Recuperar progreso</button>
+                        <button id="account-link-btn" class="btn-outline w-full text-xs mb-2">Crear cuenta / Iniciar sesión</button>
                         <button id="account-unlink-btn" class="btn-outline w-full text-xs hidden" style="border-color:#ef4444;color:#ef4444;">Desvincular cuenta</button>
                         <div id="settings-link-msg" class="text-[10px] font-bold mt-2" style="min-height:14px;color:#22d3ee;"></div>
                     </div>
@@ -651,6 +649,63 @@
                     </div>
                 </div>
             </div>
+<div id="mail-screen" class="absolute inset-0 bg-black/95 flex items-center justify-center pointer-events-auto hidden">
+    <div class="text-center p-4 w-full max-w-md neon-border bg-black mx-4">
+        <h2 class="text-xl font-black neon-text tracking-widest uppercase mb-1">CORREO</h2>
+        <div id="mail-summary" class="text-cyan-400 font-bold text-xs mb-3"></div>
+        <div id="mail-list" class="flex flex-col gap-2 overflow-y-auto pr-1" style="max-height:55vh;"></div>
+        <div id="mail-msg" class="text-[10px] font-bold mt-2" style="min-height:14px;color:#22d3ee;"></div>
+        <button id="mail-send-open" class="btn-neon py-2.5 w-full mt-2 text-xs hidden">ENVIAR REGALO (PANEL PRIVADO)</button>
+        <button id="close-mail-btn" class="btn-outline w-full mt-2 text-xs">Volver</button>
+    </div>
+</div>
+<div id="gift-send-screen" class="absolute inset-0 bg-black/95 flex items-center justify-center pointer-events-auto hidden">
+    <div class="text-center p-4 w-full max-w-md neon-border bg-black mx-4" style="max-height:94vh;overflow-y:auto;">
+        <h2 class="text-xl font-black neon-text tracking-widest uppercase mb-1">PANEL DE REGALOS</h2>
+        <p class="text-[10px] text-gray-400 font-bold mb-3">Solo tú ves este panel.</p>
+        <div class="flex gap-2 mb-2">
+            <input type="text" id="gift-uid-input" inputmode="numeric" maxlength="9" placeholder="UID del jugador" class="flex-1 bg-black border border-cyan-500 text-white text-center py-2 px-3 rounded font-bold text-xs focus:outline-none focus:border-white" style="min-width:0;">
+            <button id="gift-search-btn" class="btn-neon py-2.5 px-4 text-xs">BUSCAR</button>
+        </div>
+        <div id="gift-found" class="flex flex-col gap-2 mb-3"></div>
+        <div id="gift-form" class="hidden">
+            <div class="flex gap-1 mb-3">
+                <button class="btn-lang gift-type-btn font-bold" data-gtype="coins">COINS</button>
+                <button class="btn-lang gift-type-btn font-bold" data-gtype="shape">PERSONAJE</button>
+                <button class="btn-lang gift-type-btn font-bold" data-gtype="skin">SKIN</button>
+                <button class="btn-lang gift-type-btn font-bold" data-gtype="pet">MASCOTA</button>
+            </div>
+            <div id="gift-amount-wrap" class="mb-3">
+                <input type="text" id="gift-amount" inputmode="numeric" maxlength="7" placeholder="Cantidad de coins" class="w-full bg-black border border-cyan-500 text-white text-center py-2 px-3 rounded font-bold text-xs focus:outline-none focus:border-white">
+            </div>
+            <div id="gift-item-wrap" class="mb-3 hidden">
+                <select id="gift-item" style="width:100%;background:#000;color:#fff;border:1px solid #06b6d4;padding:8px;font-weight:700;font-size:12px;"></select>
+            </div>
+            <button id="gift-send-btn" class="btn-neon py-2.5 w-full text-xs">ENVIAR REGALO</button>
+        </div>
+        <div id="gift-send-msg" class="text-[10px] font-bold mt-2" style="min-height:14px;color:#22d3ee;"></div>
+        <button id="close-gift-send-btn" class="btn-outline w-full mt-2 text-xs">Volver</button>
+    </div>
+</div>
+<div id="gift-toast" class="absolute pointer-events-none hidden" style="top:76px;left:50%;transform:translateX(-50%);width:min(88%,340px);padding:10px 12px;background:#000;border:3px solid #22d3ee;box-shadow:0 0 15px #22d3ee;display:flex;gap:10px;align-items:center;"></div>
+<div id="auth-modal" class="absolute inset-0 bg-black/95 flex items-center justify-center pointer-events-auto hidden">
+    <div class="text-center p-6 w-full max-w-xs neon-border bg-black mx-4" style="max-height:92vh;overflow-y:auto;">
+        <h2 class="text-xl font-black neon-text mb-1 tracking-widest uppercase">TU CUENTA</h2>
+        <p class="text-[10px] text-gray-400 font-bold mb-4">Guarda tu progreso y pásalo a otro dispositivo.</p>
+        <div id="auth-name-wrap" class="mb-2">
+            <input type="text" id="auth-name" maxlength="12" placeholder="Nombre de piloto (solo al crear cuenta)" class="w-full bg-black border border-cyan-500 text-white text-center py-2 px-3 rounded uppercase font-bold text-xs focus:outline-none focus:border-white">
+        </div>
+        <input type="email" id="auth-email" autocomplete="email" placeholder="Correo electrónico" class="w-full bg-black border border-cyan-500 text-white text-center py-2 px-3 rounded font-bold text-xs mb-2 focus:outline-none focus:border-white">
+        <input type="password" id="auth-pass" autocomplete="current-password" placeholder="Contraseña (mínimo 6)" class="w-full bg-black border border-cyan-500 text-white text-center py-2 px-3 rounded font-bold text-xs mb-3 focus:outline-none focus:border-white">
+        <div class="flex flex-col gap-2">
+            <button id="auth-login-btn" class="btn-neon py-2.5 text-xs">Iniciar sesión</button>
+            <button id="auth-register-btn" class="btn-outline text-xs">Crear cuenta nueva</button>
+            <button id="auth-reset-btn" class="text-[10px] text-cyan-400 font-bold py-1" style="text-decoration:underline;">¿Olvidaste tu contraseña?</button>
+            <button id="auth-cancel-btn" class="btn-outline text-xs" style="border-color:#6b7280;color:#9ca3af;">Cancelar</button>
+        </div>
+        <div id="auth-msg" class="text-[10px] font-bold mt-2" style="min-height:14px;color:#22d3ee;"></div>
+    </div>
+</div>
             <div id="confirm-modal" class="absolute inset-0 bg-black/90 flex items-center justify-center pointer-events-auto hidden">
                 <div class="text-center p-6 w-full max-w-xs neon-border bg-black mx-4">
                     <p id="confirm-text" class="text-sm text-white font-bold mb-5" style="line-height:1.35;"></p>
@@ -2621,6 +2676,7 @@
                     saveData.uidOk = true;
                     uidError = '';
                     saveGame();
+                    syncProfile();
                     if (profileView.data && profileView.own) profileView.data.uid = n;
                 } catch (e) {
                     uidError = (e && e.message) ? e.message : 'Sin conexión';
@@ -2905,26 +2961,29 @@
 
         const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
 
-        function setLinkMsg(text, isErr) {
-            ['link-msg', 'settings-link-msg'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) { el.textContent = text || ''; el.style.color = isErr ? '#ef4444' : '#22d3ee'; }
-            });
-        }
+function setLinkMsg(text, isErr) {
+    ['link-msg', 'settings-link-msg', 'auth-msg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = text || ''; el.style.color = isErr ? '#ef4444' : '#22d3ee'; }
+    });
+}
 
-        function authErrText(e) {
-            const c = e && e.code;
-            const m = {
-                'auth/popup-closed-by-user': 'Cerraste la ventana de Google.',
-                'auth/cancelled-popup-request': 'Cerraste la ventana de Google.',
-                'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes e inténtalo otra vez.',
-                'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).',
-                'auth/operation-not-allowed': 'Google no está activado en Firebase (Authentication → Método de acceso).',
-                'auth/network-request-failed': 'Sin conexión. Revisa tu internet.',
-                'auth/operation-not-supported-in-this-environment': 'Abre el juego desde una dirección https, no desde un archivo local.'
-            };
-            return m[c] || ('No se pudo iniciar sesión (' + (c || (e && e.message) || 'error') + ').');
-        }
+function authErrText(e) {
+    const c = e && e.code;
+    const bad = 'Correo o contraseña incorrectos. Si no tienes cuenta, toca "Crear cuenta nueva".';
+    const m = {
+        'auth/invalid-email': 'El correo no es válido.',
+        'auth/email-already-in-use': 'Ese correo ya tiene cuenta. Toca "Iniciar sesión".',
+        'auth/weak-password': 'Contraseña muy débil (mínimo 6 caracteres).',
+        'auth/invalid-credential': bad,
+        'auth/wrong-password': bad,
+        'auth/user-not-found': bad,
+        'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos.',
+        'auth/network-request-failed': 'Sin conexión. Revisa tu internet.',
+        'auth/operation-not-allowed': 'Correo/contraseña no está activado en Firebase (Authentication → Método de acceso).'
+    };
+    return m[c] || ('No se pudo completar (' + (c || (e && e.message) || 'error') + ').');
+}
 
         function dbErrText(e) {
             const s = String((e && (e.code || e.message)) || '');
@@ -3014,76 +3073,19 @@
             } catch (e) { console.error('syncDown', e); }
         }
 
-        async function googleSignIn() {
-            if (!fbInit()) { setLinkMsg('Firebase no está configurado: revisa FIREBASE_CONFIG y que abras el juego por https.', true); return null; }
-            try {
-                setLinkMsg('Abriendo Google...');
-                const prov = new firebase.auth.GoogleAuthProvider();
-                prov.setCustomParameters({ prompt: 'select_account' });
-                const res = await fbAuth.signInWithPopup(prov);
-                return res.user;
-            } catch (e) { setLinkMsg(authErrText(e), true); return null; }
-        }
-
-        const linkInfo = u => ({ provider: 'google', email: u.email || '', uid: u.uid });
         const hasLocalProgress = () => saveData.coins > 0 || saveData.unlockedShapes.length > 1 || saveData.highScore > 0;
 
         function finishLogin() {
             saveGame(); updateProfileUI(); updateShopUI(); refreshAccountUI();
+            syncProfile(); startGiftListener();
             if (gameState === 'LOADING') setState('START');
         }
 
-        async function googleCreate() {
-            if (!saveData.playerName) {
-                const typed = document.getElementById('player-name-input').value.trim();
-                if (!typed) { setLinkMsg('Escribe tu nombre de piloto primero.', true); return; }
-                saveData.playerName = typed;
-                saveGame(); updateProfileUI();
-            }
-            const user = await googleSignIn();
-            if (!user) return;
-            try {
-                const snap = await fbDb.ref('saves/' + user.uid).once('value');
-                if (snap.exists()) {
-                    const ok = await uiConfirm('Esta cuenta de Google ya tiene un progreso guardado. ¿Cargarlo en este dispositivo? Reemplazará el progreso actual de este dispositivo.', 'CARGAR', 'CANCELAR');
-                    if (!ok) { await fbAuth.signOut(); setLinkMsg('Vinculación cancelada.'); return; }
-                    applyCloudSave(snap.val());
-                    saveData.link = linkInfo(user);
-                } else {
-                    saveData.link = linkInfo(user);
-                    await ensureUid();
-                    await cloudSaveNow();
-                }
-                setLinkMsg('✓ Cuenta vinculada.');
-                finishLogin();
-            } catch (e) { setLinkMsg(dbErrText(e), true); }
-        }
-
-        async function googleRestore() {
-            const user = await googleSignIn();
-            if (!user) return;
-            try {
-                const snap = await fbDb.ref('saves/' + user.uid).once('value');
-                if (!snap.exists()) {
-                    await fbAuth.signOut();
-                    setLinkMsg('Esta cuenta de Google no tiene progreso guardado. Usa "Cuenta con Google" para crear una.', true);
-                    return;
-                }
-                if (hasLocalProgress()) {
-                    const ok = await uiConfirm('Se cargará el progreso de tu cuenta y se reemplazará el de este dispositivo. ¿Continuar?', 'RECUPERAR', 'CANCELAR');
-                    if (!ok) { await fbAuth.signOut(); setLinkMsg('Recuperación cancelada.'); return; }
-                }
-                applyCloudSave(snap.val());
-                saveData.link = linkInfo(user);
-                setLinkMsg('✓ Progreso recuperado.');
-                finishLogin();
-            } catch (e) { setLinkMsg(dbErrText(e), true); }
-        }
-
         async function accountUnlink() {
-            const ok = await uiConfirm('¿Desvincular tu cuenta de Google? Tu progreso se queda en este dispositivo y en la nube, pero dejará de sincronizarse. Podrás recuperarlo con "Ya tengo una cuenta".', 'DESVINCULAR', 'CANCELAR');
+            const ok = await uiConfirm('¿Desvincular tu cuenta? Tu progreso se queda en este dispositivo y en la nube, pero dejará de sincronizarse.', 'DESVINCULAR', 'CANCELAR');
             if (!ok) return;
             try { await cloudSaveNow(); } catch (e) {}
+            stopGiftListener();
             try { if (fbAuth) await fbAuth.signOut(); } catch (e) {}
             saveData.link = null;
             saveData.syncedAt = 0;
@@ -3092,19 +3094,20 @@
             setLinkMsg('Cuenta desvinculada.');
         }
 
-        function refreshAccountUI() {
-            const linked = !!saveData.link;
-            document.getElementById('account-status').textContent = linked ? '✓ Cuenta vinculada: Google' : 'Sin vincular (el progreso solo está en este dispositivo)';
-            document.getElementById('account-sub').textContent = linked ? (saveData.link.email || '') : '';
-            document.getElementById('account-link-btn').classList.toggle('hidden', linked);
-            document.getElementById('account-restore-btn').classList.toggle('hidden', linked);
-            document.getElementById('account-unlink-btn').classList.toggle('hidden', !linked);
-        }
+const linkInfo = u => ({ provider: 'password', email: u.email || '', uid: u.uid });
 
-        function setLinkBtns(busy) {
-            ['google-new-btn', 'google-restore-btn', 'account-link-btn', 'account-restore-btn', 'account-unlink-btn']
-                .forEach(id => { const b = document.getElementById(id); if (b) b.disabled = busy; });
-        }
+function refreshAccountUI() {
+    const linked = !!saveData.link;
+    document.getElementById('account-status').textContent = linked ? '✓ Cuenta vinculada' : 'Sin cuenta (el progreso solo está en este dispositivo)';
+    document.getElementById('account-sub').textContent = linked ? (saveData.link.email || '') : '';
+    document.getElementById('account-link-btn').classList.toggle('hidden', linked);
+    document.getElementById('account-unlink-btn').classList.toggle('hidden', !linked);
+}
+
+function setLinkBtns(busy) {
+    ['auth-open-btn', 'auth-login-btn', 'auth-register-btn', 'auth-reset-btn', 'account-link-btn', 'account-unlink-btn']
+        .forEach(id => { const b = document.getElementById(id); if (b) b.disabled = busy; });
+}
 
         async function runLink(fn) {
             if (linkBusy) return;
@@ -3116,6 +3119,7 @@
             if (saveData.link) {
                 document.getElementById('loading-percent').textContent = 'SINCRONIZANDO...';
                 await syncDown();
+                syncProfile(); startGiftListener();
                 setState('START');
                 return;
             }
@@ -3126,12 +3130,357 @@
         }
 
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cloudSaveNow(); });
-        document.getElementById('google-new-btn').onclick = () => runLink(googleCreate);
-        document.getElementById('google-restore-btn').onclick = () => runLink(googleRestore);
         document.getElementById('continue-guest-btn').onclick = () => setState('START');
-        document.getElementById('account-link-btn').onclick = () => runLink(googleCreate);
-        document.getElementById('account-restore-btn').onclick = () => runLink(googleRestore);
         document.getElementById('account-unlink-btn').onclick = () => runLink(accountUnlink);
+
+const isEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+function openAuthModal() {
+    document.getElementById('auth-name-wrap').classList.toggle('hidden', !!saveData.playerName);
+    document.getElementById('auth-pass').value = '';
+    setLinkMsg('');
+    document.getElementById('auth-modal').classList.remove('hidden');
+}
+function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+function readAuthForm() {
+    const email = document.getElementById('auth-email').value.trim().toLowerCase();
+    const pass = document.getElementById('auth-pass').value;
+    if (!isEmail(email)) { setLinkMsg('Escribe un correo válido.', true); return null; }
+    if (pass.length < 6) { setLinkMsg('La contraseña debe tener mínimo 6 caracteres.', true); return null; }
+    if (!fbInit()) { setLinkMsg('Firebase no está configurado.', true); return null; }
+    return { email, pass };
+}
+
+async function authRegister() {
+    const f = readAuthForm();
+    if (!f) return;
+    if (!saveData.playerName) {
+        const n = document.getElementById('auth-name').value.trim().slice(0, 12);
+        if (!n) { setLinkMsg('Escribe tu nombre de piloto.', true); return; }
+        saveData.playerName = n;
+        saveGame(); updateProfileUI();
+    }
+    try {
+        setLinkMsg('Creando cuenta...');
+        const res = await fbAuth.createUserWithEmailAndPassword(f.email, f.pass);
+        saveData.link = linkInfo(res.user);
+        await ensureUid();
+        const ok = await cloudSaveNow();
+        closeAuthModal();
+        finishLogin();
+        setLinkMsg(ok ? '✓ Cuenta creada.' : 'Cuenta creada, pero no se pudo guardar en la nube (revisa las reglas de Firebase).', !ok);
+    } catch (e) { setLinkMsg(authErrText(e), true); }
+}
+
+async function authLogin() {
+    const f = readAuthForm();
+    if (!f) return;
+    try {
+        setLinkMsg('Entrando...');
+        const res = await fbAuth.signInWithEmailAndPassword(f.email, f.pass);
+        const user = res.user;
+        const snap = await fbDb.ref('saves/' + user.uid).once('value');
+        if (snap.exists()) {
+            if (hasLocalProgress()) {
+                const ok = await uiConfirm('Se cargará el progreso de tu cuenta y se reemplazará el de este dispositivo. ¿Continuar?', 'CARGAR', 'CANCELAR');
+                if (!ok) { await fbAuth.signOut(); setLinkMsg('Cancelado.'); return; }
+            }
+            applyCloudSave(snap.val());
+            saveData.link = linkInfo(user);
+        } else {
+            saveData.link = linkInfo(user);
+            await ensureUid();
+            await cloudSaveNow();
+        }
+        closeAuthModal();
+        finishLogin();
+    } catch (e) { setLinkMsg(authErrText(e), true); }
+}
+
+async function authReset() {
+    const email = document.getElementById('auth-email').value.trim().toLowerCase();
+    if (!isEmail(email)) { setLinkMsg('Escribe tu correo arriba y toca de nuevo.', true); return; }
+    if (!fbInit()) { setLinkMsg('Firebase no está configurado.', true); return; }
+    try {
+        await fbAuth.sendPasswordResetEmail(email);
+        setLinkMsg('Si ese correo tiene cuenta, te enviamos un enlace para cambiar la contraseña (revisa spam).');
+    } catch (e) { setLinkMsg(authErrText(e), true); }
+}
+
+document.getElementById('auth-open-btn').onclick = openAuthModal;
+document.getElementById('account-link-btn').onclick = openAuthModal;
+document.getElementById('auth-cancel-btn').onclick = closeAuthModal;
+document.getElementById('auth-login-btn').onclick = () => runLink(authLogin);
+document.getElementById('auth-register-btn').onclick = () => runLink(authRegister);
+document.getElementById('auth-reset-btn').onclick = () => runLink(authReset);
+
+// ===== REGALOS =====
+const OWNER_AUTH_UID = 'PEGA_TU_UID_DE_AUTH';
+const GIFT_SENDER = 'OsitoX';
+let giftRef = null, giftList = [], giftTarget = null, giftType = 'coins', giftBusy = false, giftToastTimer = null;
+const giftSeen = new Set();
+
+const isOwner = () => !!(fbAuth && fbAuth.currentUser && saveData.link && fbAuth.currentUser.uid === OWNER_AUTH_UID);
+
+function syncProfile() {
+    const u = fbAuth && fbAuth.currentUser;
+    if (!u || !saveData.link || u.uid !== saveData.link.uid || !saveData.uid) return;
+    fbDb.ref('profiles/' + u.uid)
+        .set({ uid: saveData.uid, name: String(saveData.playerName || 'PILOTO').slice(0, 12) })
+        .catch(e => console.error('profile', e));
+}
+
+function updateMailBadge() {
+    const n = giftList.filter(g => !g.claimed).length;
+    const b = document.getElementById('mail-badge');
+    b.textContent = n > 9 ? '9+' : n;
+    b.classList.toggle('hidden', n === 0);
+}
+
+function showGiftToast(count) {
+    const el = document.getElementById('gift-toast');
+    el.innerHTML =
+        '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;filter:drop-shadow(0 0 4px #22d3ee)"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>' +
+        '<div style="text-align:left;"><div style="font-size:9px;font-weight:800;letter-spacing:.15em;color:#22d3ee;">NUEVO REGALO' + (count > 1 ? ' (' + count + ')' : '') + '</div>' +
+        '<div style="font-size:13px;font-weight:900;color:#fff;">¡Has recibido un regalo de ' + GIFT_SENDER + '!</div></div>';
+    el.classList.remove('hidden');
+    playSfx(1400, 'sine', 0.3, 0.8);
+    clearTimeout(giftToastTimer);
+    giftToastTimer = setTimeout(() => el.classList.add('hidden'), 4500);
+}
+
+function startGiftListener() {
+    const u = fbAuth && fbAuth.currentUser;
+    if (!u || !saveData.link || u.uid !== saveData.link.uid) return;
+    stopGiftListener();
+    giftRef = fbDb.ref('gifts/' + u.uid);
+    giftRef.on('value', snap => {
+        const arr = [];
+        snap.forEach(ch => { const v = ch.val(); if (v) arr.push(Object.assign({ id: ch.key }, v)); });
+        arr.sort((a, b) => (b.t || 0) - (a.t || 0));
+        giftList = arr;
+        const fresh = arr.filter(g => !g.claimed && !giftSeen.has(g.id));
+        fresh.forEach(g => giftSeen.add(g.id));
+        if (fresh.length) showGiftToast(fresh.length);
+        updateMailBadge();
+        if (gameState === 'MAIL') renderMail();
+    }, err => console.error('gifts', err));
+}
+
+function stopGiftListener() {
+    if (giftRef) { try { giftRef.off(); } catch (e) {} giftRef = null; }
+    giftList = []; giftSeen.clear();
+    updateMailBadge();
+}
+
+function giftInfo(g) {
+    if (g.type === 'coins') return { icon: '🪙', title: Number(g.value).toLocaleString() + ' COINS', sub: 'Monedas' };
+    if (g.type === 'shape') { const c = charactersData[g.value]; return { icon: '🔷', title: c ? c.name : 'Personaje', sub: 'Personaje' }; }
+    if (g.type === 'skin') { const s = skinsData[g.value]; return { icon: '🎨', title: s ? s.name : 'Skin', sub: 'Skin (color)' }; }
+    if (g.type === 'pet') { const p = petsData[g.value]; return { icon: '🐾', title: p ? p.name : 'Mascota', sub: 'Mascota' }; }
+    return { icon: '🎁', title: 'Regalo', sub: '' };
+}
+
+function setMailMsg(t, err) {
+    const el = document.getElementById('mail-msg');
+    el.textContent = t || ''; el.style.color = err ? '#ef4444' : '#22d3ee';
+}
+
+function applyGift(g) {
+    let had = false;
+    if (g.type === 'coins') saveData.coins += Number(g.value) || 0;
+    else if (g.type === 'shape' && charactersData[g.value]) { had = saveData.unlockedShapes.includes(g.value); if (!had) saveData.unlockedShapes.push(g.value); }
+    else if (g.type === 'skin' && skinsData[g.value]) { had = saveData.unlockedSkins.includes(g.value); if (!had) saveData.unlockedSkins.push(g.value); }
+    else if (g.type === 'pet' && petsData[g.value]) { had = saveData.unlockedPets.includes(g.value); if (!had) saveData.unlockedPets.push(g.value); }
+    saveGame(); checkAchievements(); updateShopUI();
+    return had;
+}
+
+async function claimGift(g, btn) {
+    const u = fbAuth && fbAuth.currentUser;
+    if (!u) return;
+    btn.disabled = true;
+    try {
+        const res = await fbDb.ref('gifts/' + u.uid + '/' + g.id + '/claimed')
+            .transaction(cur => cur === true ? undefined : true);
+        if (!res.committed) { setMailMsg('Este regalo ya fue reclamado.', true); return; }
+        const had = applyGift(g);
+        playSfx(1500, 'sine', 0.3, 0.9);
+        setMailMsg(had ? 'Reclamado, pero ya tenías ese artículo.' : '✓ ¡Regalo reclamado!');
+    } catch (e) {
+        console.error('claim', e);
+        setMailMsg('No se pudo reclamar. Revisa tu conexión e inténtalo de nuevo.', true);
+        btn.disabled = false;
+    }
+}
+
+function renderMail() {
+    const list = document.getElementById('mail-list');
+    const sum = document.getElementById('mail-summary');
+    document.getElementById('mail-send-open').classList.toggle('hidden', !isOwner());
+    list.innerHTML = '';
+    const u = fbAuth && fbAuth.currentUser;
+    if (!saveData.link || !u) {
+        sum.textContent = '';
+        const box = document.createElement('div');
+        box.style.cssText = 'font-size:11px;font-weight:800;color:#9ca3af;line-height:1.4;padding:8px;';
+        box.textContent = 'Para recibir regalos necesitas una cuenta con correo.';
+        list.appendChild(box);
+        const b = document.createElement('button');
+        b.className = 'btn-neon py-2.5 text-xs';
+        b.textContent = 'Crear cuenta / Iniciar sesión';
+        b.onclick = openAuthModal;
+        list.appendChild(b);
+        return;
+    }
+    const pending = giftList.filter(g => !g.claimed).length;
+    sum.textContent = giftList.length ? (pending + ' SIN RECLAMAR · ' + giftList.length + ' EN TOTAL') : '';
+    if (!giftList.length) {
+        const box = document.createElement('div');
+        box.style.cssText = 'font-size:11px;font-weight:800;color:#9ca3af;padding:14px;';
+        box.textContent = 'No tienes regalos todavía.';
+        list.appendChild(box);
+        return;
+    }
+    giftList.forEach(g => {
+        const info = giftInfo(g);
+        const done = !!g.claimed;
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px;text-align:left;border:1px solid ' + (done ? '#333' : '#22d3ee') + ';opacity:' + (done ? 0.55 : 1) + ';';
+        const date = g.t ? new Date(g.t).toLocaleDateString('es') : '';
+        row.innerHTML =
+            '<div style="font-size:26px;flex:none;">' + info.icon + '</div>' +
+            '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:900;color:#fff;">' + info.title + '</div>' +
+            '<div style="font-size:9px;font-weight:700;color:#9ca3af;">' + info.sub + ' · de ' + GIFT_SENDER + (date ? ' · ' + date : '') + '</div></div>';
+        if (done) {
+            const t = document.createElement('div');
+            t.style.cssText = 'font-size:11px;font-weight:900;color:#4ade80;flex:none;';
+            t.textContent = '✓ RECLAMADO';
+            row.appendChild(t);
+        } else {
+            const b = document.createElement('button');
+            b.textContent = 'RECLAMAR';
+            b.style.cssText = 'flex:none;font-size:10px;font-weight:900;padding:8px 10px;background:#22d3ee;color:#000;letter-spacing:.05em;';
+            b.onclick = () => claimGift(g, b);
+            row.appendChild(b);
+        }
+        list.appendChild(row);
+    });
+}
+
+// ----- Panel privado (solo el dueño) -----
+function setGiftMsg(t, err) {
+    const el = document.getElementById('gift-send-msg');
+    el.textContent = t || ''; el.style.color = err ? '#ef4444' : '#22d3ee';
+}
+
+function setGiftType(t) {
+    giftType = t;
+    document.querySelectorAll('.gift-type-btn').forEach(b => b.classList.toggle('active', b.dataset.gtype === t));
+    document.getElementById('gift-amount-wrap').classList.toggle('hidden', t !== 'coins');
+    document.getElementById('gift-item-wrap').classList.toggle('hidden', t === 'coins');
+    if (t !== 'coins') {
+        const sel = document.getElementById('gift-item');
+        sel.innerHTML = '';
+        const src = t === 'shape' ? charactersData : (t === 'skin' ? skinsData : petsData);
+        Object.keys(src).forEach(id => {
+            if ((t === 'shape' && id === 'circle') || (t === 'skin' && id === '#00f2ff') || (t === 'pet' && id === 'none')) return;
+            const o = document.createElement('option');
+            o.value = id; o.textContent = src[id].name;
+            sel.appendChild(o);
+        });
+    }
+}
+
+function prepareGiftPanel() {
+    giftTarget = null;
+    document.getElementById('gift-found').innerHTML = '';
+    document.getElementById('gift-form').classList.add('hidden');
+    document.getElementById('gift-uid-input').value = '';
+    document.getElementById('gift-amount').value = '';
+    setGiftMsg('');
+    setGiftType('coins');
+}
+
+function renderFound(found) {
+    const box = document.getElementById('gift-found');
+    box.innerHTML = '';
+    giftTarget = null;
+    document.getElementById('gift-form').classList.add('hidden');
+    if (!found.length) {
+        setGiftMsg('No hay ningún jugador con cuenta y ese UID. Tiene que haber iniciado sesión en el juego con la versión nueva.', true);
+        return;
+    }
+    found.forEach(f => {
+        const b = document.createElement('button');
+        b.className = 'btn-outline';
+        b.textContent = f.name + ' · UID ' + fmtUid(f.uid);
+        b.onclick = () => {
+            giftTarget = f;
+            Array.from(box.children).forEach(x => x.classList.remove('border-white'));
+            b.classList.add('border-white');
+            document.getElementById('gift-form').classList.remove('hidden');
+            setGiftMsg('Destinatario: ' + f.name);
+        };
+        box.appendChild(b);
+    });
+    if (found.length === 1) box.firstChild.click();
+    else setGiftMsg('Hay varios jugadores con ese UID: elige el correcto.');
+}
+
+async function giftSearch() {
+    if (!isOwner()) return;
+    const n = parseInt(document.getElementById('gift-uid-input').value, 10);
+    if (!n || n < 1) { setGiftMsg('Escribe un UID válido (solo números).', true); return; }
+    setGiftMsg('Buscando...');
+    try {
+        const snap = await fbDb.ref('profiles').orderByChild('uid').equalTo(n).once('value');
+        const found = [];
+        snap.forEach(ch => { const v = ch.val(); if (v) found.push({ authUid: ch.key, uid: v.uid, name: String(v.name || 'JUGADOR') }); });
+        renderFound(found);
+    } catch (e) {
+        console.error('search', e);
+        setGiftMsg('No se pudo buscar. Revisa que las reglas estén publicadas y tu ID de cuenta esté bien puesto.', true);
+    }
+}
+
+async function giftSendNow() {
+    if (!isOwner() || !giftTarget || giftBusy) return;
+    let value, label;
+    if (giftType === 'coins') {
+        value = parseInt(document.getElementById('gift-amount').value, 10);
+        if (!value || value < 1 || value > 1000000) { setGiftMsg('Escribe una cantidad entre 1 y 1,000,000.', true); return; }
+        label = value.toLocaleString() + ' coins';
+    } else {
+        const sel = document.getElementById('gift-item');
+        value = sel.value;
+        if (!value) { setGiftMsg('Elige qué regalar.', true); return; }
+        label = sel.options[sel.selectedIndex].textContent;
+    }
+    const ok = await uiConfirm('¿Enviar ' + label + ' a ' + giftTarget.name + ' (UID ' + fmtUid(giftTarget.uid) + ')?', 'ENVIAR', 'CANCELAR');
+    if (!ok) return;
+    giftBusy = true;
+    try {
+        await fbDb.ref('gifts/' + giftTarget.authUid).push().set({
+            from: GIFT_SENDER, type: giftType, value, claimed: false,
+            t: firebase.database.ServerValue.TIMESTAMP
+        });
+        setGiftMsg('✓ Regalo enviado a ' + giftTarget.name + '.');
+        playSfx(1300, 'sine', 0.25, 0.8);
+    } catch (e) {
+        console.error('send', e);
+        setGiftMsg('No se pudo enviar. Revisa las reglas y que tu ID de cuenta esté bien puesto.', true);
+    } finally { giftBusy = false; }
+}
+
+document.getElementById('mail-btn').onclick = () => setState('MAIL');
+document.getElementById('close-mail-btn').onclick = () => setState('START');
+document.getElementById('mail-send-open').onclick = () => { if (isOwner()) setState('GIFT_SEND'); };
+document.getElementById('close-gift-send-btn').onclick = () => setState('MAIL');
+document.getElementById('gift-search-btn').onclick = giftSearch;
+document.getElementById('gift-send-btn').onclick = giftSendNow;
+document.querySelectorAll('.gift-type-btn').forEach(b => { b.onclick = () => setGiftType(b.dataset.gtype); });
 
         function setState(state) {
             if (state === 'START' || state === 'MODE_SELECT') { mpCleanup(); mpMode = false; }
@@ -3152,6 +3501,10 @@
             document.getElementById('rename-screen').classList.toggle('hidden', state !== 'RENAME');
             document.getElementById('profile-screen').classList.toggle('hidden', state !== 'PROFILE');
             document.getElementById('ach-screen').classList.toggle('hidden', state !== 'ACH');
+            document.getElementById('mail-screen').classList.toggle('hidden', state !== 'MAIL');
+            document.getElementById('gift-send-screen').classList.toggle('hidden', state !== 'GIFT_SEND');
+            if (state === 'MAIL') renderMail();
+            if (state === 'GIFT_SEND') prepareGiftPanel();
             if (state === 'SETTINGS') refreshAccountUI();
             if (state === 'START') ensureUid();
             if (state === 'START' || state === 'PROFILE') checkAchievements();
@@ -5181,6 +5534,7 @@
             saveData.nameChanges++;
             saveData.playerName = name;
             saveGame();
+            syncProfile();
             openProfile(true);
         };
 
@@ -5510,4 +5864,3 @@
     </script>
 </body>
 </html>
-
